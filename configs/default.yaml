@@ -1,0 +1,51 @@
+# Default experiment configuration
+# Usage (future): python -m src.train --config-name=default
+
+project:
+  name: geoai-forest-degradation-monitoring
+  version: 0.1.0
+  phase: 0  # Foundation
+
+aoI:
+  # Example Amazon test region (adjust as needed)
+  name: amazon_test_aoi_01
+  bbox: [-60.5, -5.5, -59.5, -4.5]  # [minx, miny, maxx, maxy] EPSG:4326
+  crs: EPSG:4326
+
+data:
+  sentinel1:
+    collection: sentinel-1-grd
+    polarizations: ["VV", "VH"]
+    orbit: both  # ascending / descending / both
+  sentinel2:
+    collection: sentinel-2-l2a
+    bands: ["B02", "B03", "B04", "B08", "B11", "B12"]  # RGB + NIR + SWIR
+    max_cloud_cover: 80
+  temporal:
+    start: "2022-01-01"
+    end: "2024-12-31"
+    frequency: monthly  # or 12-day / 6-day depending on orbit
+
+preprocessing:
+  speckle_filter: refined_lee  # lee | refined_lee | multi_temporal
+  terrain_correction: true
+  target_resolution_m: 20
+  cube_backend: zarr
+
+model:
+  backbone: utae  # utae | convlstm | prithvi_adapter
+  temporal_attention: true
+  input_channels: 8  # will depend on fused bands
+  num_classes: 4     # background / selective_logging / road / fire_scar
+
+training:
+  batch_size: 4
+  epochs: 50
+  lr: 1.0e-4
+  precision: 16-mixed
+  accelerator: gpu
+
+alerts:
+  min_area_ha: 0.5
+  confidence_threshold: 0.65
+  seasonal_filter: true
