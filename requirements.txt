@@ -1,0 +1,59 @@
+# Core geospatial & data
+xarray>=2024.1.0
+zarr>=2.16.0
+dask[complete]>=2024.1.0
+geopandas>=0.14.0
+rasterio>=1.3.9
+rioxarray>=0.15.0
+shapely>=2.0.0
+pyproj>=3.6.0
+fiona>=1.9.0
+odc-stac>=0.3.0
+stackstac>=0.5.0
+pystac>=1.9.0
+pystac-client>=0.7.0
+planetary-computer>=1.0.0
+
+# SAR & processing helpers
+# pyroSAR  # optional, heavier
+# snappy   # ESA SNAP Python binding (manual install)
+
+# Deep Learning
+torch>=2.2.0
+torchvision>=0.17.0
+torchgeo>=0.5.0
+pytorch-lightning>=2.2.0
+timothy>=0.1.0  # if using certain temporal models
+
+# Spatial analytics & DB
+geoalchemy2>=0.14.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+# apache-sedona  # when scaling
+
+# Indexing & utils
+h3>=3.7.0
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+scikit-image>=0.22.0
+
+# Config & experiment tracking
+hydra-core>=1.3.0
+omegaconf>=2.3.0
+wandb>=0.16.0
+tensorboard>=2.15.0
+
+# Visualization & notebooks
+matplotlib>=3.8.0
+seaborn>=0.13.0
+folium>=0.15.0
+leafmap>=0.30.0
+jupyterlab>=4.0.0
+ipywidgets>=8.1.0
+
+# Quality
+pytest>=8.0.0
+ruff>=0.2.0
+mypy>=1.8.0
+black>=24.1.0
